@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import {Plus} from "lucide-react"
 
 
@@ -7,6 +7,7 @@ interface Props{
   setTodo: React.Dispatch<React.SetStateAction<string>>;
   change:  (e: React.SubmitEvent)=> void;
 }
+
 
 const InputField:React.FC<Props> = ({todo, setTodo, change}) => {
   return (

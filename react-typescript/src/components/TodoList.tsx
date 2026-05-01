@@ -1,5 +1,6 @@
 import React, { useState } from 'react'
 import type { Todo } from "../models"
+
 import { CheckCheck, PenLineIcon, Trash2 } from 'lucide-react';
 
 interface Props{
@@ -58,22 +59,28 @@ const TodoList: React.FC<Props> = ({setWork, work}) => {
               </button>
             </div>
           ): (
-
+          <div className='flex flex-col gap-1'>
             <p className={`${!i.isComp?"text-black":"text-green-200"} flex items-center justify-between`}
-            > &nbsp;&nbsp;{i.todo}
+            > &nbsp;&nbsp;{i.todo}<span>{i.id}</span>
+            <br/>
+
             <span className='flex px-5 gap-7'>
             <Trash2 className='w-4 h-4 cursor-pointer' onClick={()=>handledel(i.id)}/>
             <PenLineIcon className='w-4 h-4 cursor-pointer' onClick={()=>hanldeEdit(i.id, i.todo)}/>
             <CheckCheck className='w-4 h-4 cursor-pointer' onClick={()=>handleCLick(i.id)} />
             </span>
             </p>
+            <div>
+              <p className='bg-black'><span></span></p>
+            </div>
+          </div>  
           )}
                 
         </div>
         
     </div>
     )}
-    <p>There are total: {completed}/{work.length} Works</p>
+    <p className='p-2 border rounded-xl bg-white-50 text-amber-300 flex justify-center'>There are total: {completed}/{work.length} Works</p>
     </>
   )
 }
